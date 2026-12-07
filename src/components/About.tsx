@@ -12,10 +12,10 @@ export default function About() {
           
           {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
               About <span className="text-zinc-500">Me</span>
@@ -55,10 +55,10 @@ export default function About() {
 
           {/* Right Visual Box */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.28, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
             className="w-full h-full min-h-[300px] rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-center relative group overflow-hidden"
           >
             <div className="text-zinc-800 text-8xl md:text-9xl font-mono select-none group-hover:text-zinc-700/60 transition-colors duration-500">

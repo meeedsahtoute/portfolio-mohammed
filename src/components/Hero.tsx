@@ -4,8 +4,12 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Typewriter } from "react-simple-typewriter";
 import { FiArrowDown, FiMail } from "react-icons/fi";
+import { useMagneticPull } from "@/hooks/useMagneticPull";
 
 export default function Hero() {
+  const workBtnRef = useMagneticPull<HTMLDivElement>();
+  const contactBtnRef = useMagneticPull<HTMLDivElement>();
+
   return (
     <section id="hero" className="relative min-h-screen flex flex-col items-center justify-center w-full px-6 pt-20 overflow-hidden">
       <div className="flex flex-col items-center justify-center z-10 w-full max-w-5xl">
@@ -72,26 +76,30 @@ words={[
           transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
           className="mt-12 flex flex-col sm:flex-row flex-wrap justify-center gap-4 sm:gap-6"
         >
-          <a
-            href="#projects"
-            className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 bg-transparent border-2 border-neon-blue rounded-full overflow-hidden hover:scale-105 hover:shadow-[0_0_20px_rgba(0,243,255,0.5)]"
-          >
-            <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
-            <span className="relative flex items-center gap-2">
-              View Work
-              <FiArrowDown className="transition-transform group-hover:translate-y-1" />
-            </span>
-          </a>
+          <div ref={workBtnRef} className="inline-flex">
+            <a
+              href="#projects"
+              className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] bg-transparent border-2 border-neon-blue rounded-full overflow-hidden hover:shadow-[0_0_20px_rgba(0,243,255,0.5)] active:scale-[0.97]"
+            >
+              <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+              <span className="relative flex items-center gap-2">
+                View Work
+                <FiArrowDown className="transition-transform group-hover:translate-y-1" />
+              </span>
+            </a>
+          </div>
           
-          <a
-            href="#contact"
-            className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 bg-gradient-to-r from-[#9d00ff] to-[#ff00ea] rounded-full overflow-hidden hover:scale-105 hover:shadow-[0_0_30px_rgba(157,0,255,0.6)]"
-          >
-            <span className="relative flex items-center gap-2">
-              Contact Me
-              <FiMail className="transition-transform group-hover:scale-110" />
-            </span>
-          </a>
+          <div ref={contactBtnRef} className="inline-flex">
+            <a
+              href="#contact"
+              className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] bg-gradient-to-r from-[#9d00ff] to-[#ff00ea] rounded-full overflow-hidden hover:shadow-[0_0_30px_rgba(157,0,255,0.6)] active:scale-[0.97]"
+            >
+              <span className="relative flex items-center gap-2">
+                Contact Me
+                <FiMail className="transition-transform group-hover:scale-110" />
+              </span>
+            </a>
+          </div>
 
 
         </motion.div>
