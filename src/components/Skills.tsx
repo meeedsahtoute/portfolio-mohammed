@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
+import type { IconType } from "react-icons";
 import {
   SiHtml5,
   SiCss,
@@ -14,18 +15,31 @@ import {
   SiScratch,
   SiNextdotjs,
   SiTypescript,
+  SiReact,
+  SiKotlin,
+  SiRust,
 } from "react-icons/si";
 
-const skills = [
+interface Skill {
+  name: string;
+  icon: IconType;
+  color: string;
+  progress?: string;
+}
+
+const skills: Skill[] = [
   { name: "HTML", icon: SiHtml5, color: "#E34F26" },
   { name: "CSS", icon: SiCss, color: "#1572B6" },
-  { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3" },
-  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-  { name: "Next.js", icon: SiNextdotjs, color: "#ffffff" },
-  { name: "Laravel", icon: SiLaravel, color: "#FF2D20" },
+  { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3", progress: "80%" },
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", progress: "85%" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", progress: "80%" },
+  { name: "React.js", icon: SiReact, color: "#61DAFB", progress: "85%" },
+  { name: "Next.js", icon: SiNextdotjs, color: "#ffffff", progress: "85%" },
+  { name: "Laravel", icon: SiLaravel, color: "#FF2D20", progress: "70%" },
+  { name: "Kotlin", icon: SiKotlin, color: "#7F52FF", progress: "75%" },
+  { name: "Rust", icon: SiRust, color: "#ffffff", progress: "70%" },
   { name: "MySQL", icon: SiMysql, color: "#4479A1" },
-  { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+  { name: "MongoDB", icon: SiMongodb, color: "#47A248", progress: "65%" },
   { name: "Git", icon: SiGit, color: "#F05032" },
   { name: "GitHub", icon: SiGithub, color: "#ffffff" },
   { name: "Scratch", icon: SiScratch, color: "#F5A623" },
@@ -82,7 +96,7 @@ export default function Skills() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6"
       >
         {skills.map((skill) => {
           const Icon = skill.icon;
@@ -104,83 +118,12 @@ export default function Skills() {
                 {skill.name}
               </span>
 
-              {/* TypeScript Progress */}
-              {skill.name === "TypeScript" && (
+              {skill.progress && (
                 <div className="w-full mt-2">
                   <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
-                      whileInView={{ width: "80%" }}
-                      transition={{ duration: 1 }}
-                      className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Next.js Progress */}
-              {skill.name === "Next.js" && (
-                <div className="w-full mt-2">
-                  <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "85%" }}
-                      transition={{ duration: 1 }}
-                      className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Laravel Progress */}
-              {skill.name === "Laravel" && (
-                <div className="w-full mt-2">
-                  <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "70%" }}
-                      transition={{ duration: 1 }}
-                      className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* JavaScript Progress */}
-              {skill.name === "JavaScript" && (
-                <div className="w-full mt-2">
-                  <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "85%" }}
-                      transition={{ duration: 1 }}
-                      className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Bootstrap Progress */}
-              {skill.name === "Bootstrap" && (
-                <div className="w-full mt-2">
-                  <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "80%" }}
-                      transition={{ duration: 1 }}
-                      className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* MongoDB Progress */}
-              {skill.name === "MongoDB" && (
-                <div className="w-full mt-2">
-                  <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "65%" }}
+                      whileInView={{ width: skill.progress }}
                       transition={{ duration: 1 }}
                       className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
                     />
