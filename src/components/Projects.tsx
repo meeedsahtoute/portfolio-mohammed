@@ -7,8 +7,8 @@ import { useSpecularBorderGrid } from "@/hooks/useSpecularBorderGrid";
 const FLAGSHIP_PROJECT = {
   title: "M-Assahtout-TV",
   description:
-    "Cross-platform smart media & IPTV player engineered in Rust (GPUI & libmpv) for Windows/Linux and Kotlin (Media3/ExoPlayer) for Android TV, featuring AI scene explanations, smart webcam playback tracking, and automated CI/CD releases.",
-  tags: ["Rust", "Kotlin", "Android TV", "libmpv", "Gemini AI"],
+    "Cross-platform smart media & IPTV player engineered in Rust (GPUI & libmpv) for Windows/Linux and Kotlin (Media3/ExoPlayer) for Android TV, featuring hardware-accelerated playback, smooth stream management, and automated CI/CD releases.",
+  tags: ["Rust", "Kotlin", "Android TV", "libmpv", "Media3 / ExoPlayer"],
   githubUrl: "https://github.com/meeedsahtoute/M-Assahtout-TV",
 };
 
