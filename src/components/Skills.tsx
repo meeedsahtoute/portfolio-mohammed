@@ -13,7 +13,7 @@ import {
   SiMongodb,
   SiGit,
   SiGithub,
-  SiScratch,
+  SiPython,
   SiNextdotjs,
   SiTypescript,
   SiReact,
@@ -43,7 +43,7 @@ const skills: Skill[] = [
   { name: "MongoDB", icon: SiMongodb, color: "#47A248", progress: "65%" },
   { name: "Git", icon: SiGit, color: "#F05032" },
   { name: "GitHub", icon: SiGithub, color: "#ffffff" },
-  { name: "Scratch", icon: SiScratch, color: "#F5A623" },
+  { name: "Python", icon: SiPython, color: "#3776AB", progress: "80%" },
 ];
 
 const containerVariants: Variants = {
