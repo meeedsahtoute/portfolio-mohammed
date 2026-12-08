@@ -4,13 +4,46 @@ import { motion } from "framer-motion";
 import { FiGithub } from "react-icons/fi";
 import { useSpecularBorderGrid } from "@/hooks/useSpecularBorderGrid";
 
-const FLAGSHIP_PROJECT = {
-  title: "M-Assahtout-TV",
-  description:
-    "Cross-platform smart media & IPTV player engineered in Rust (GPUI & libmpv) for Windows/Linux and Kotlin (Media3/ExoPlayer) for Android TV, featuring hardware-accelerated playback, smooth stream management, and automated CI/CD releases.",
-  tags: ["Rust", "Kotlin", "Android TV", "libmpv", "Media3 / ExoPlayer"],
-  githubUrl: "https://github.com/meeedsahtoute/M-Assahtout-TV",
-};
+interface ProjectItem {
+  title: string;
+  description: string;
+  tags: string[];
+  githubUrl: string;
+  badge: {
+    label: string;
+    isActive?: boolean;
+  };
+}
+
+const FEATURED_PROJECTS: ProjectItem[] = [
+  {
+    title: "M-Assahtout-TV",
+    description:
+      "Cross-platform smart media & IPTV player engineered in Rust (GPUI & libmpv) for Windows/Linux and Kotlin (Media3/ExoPlayer) for Android TV, featuring hardware-accelerated playback, smooth stream management, and automated CI/CD releases.",
+    tags: ["Rust", "Kotlin", "Android TV", "libmpv", "Media3 / ExoPlayer"],
+    githubUrl: "https://github.com/meeedsahtoute/M-Assahtout-TV",
+    badge: {
+      label: "FLAGSHIP",
+    },
+  },
+  {
+    title: "Telegram Job Hunter",
+    description:
+      "Autonomous zero-paywall job intelligence engine built in Python with SQLite persistence and GitHub Actions CI/CD. Aggregates live direct-contact opportunities across Hacker News, Reddit, GitHub Bounties, and remote APIs, eliminates middleman paywalls and off-target roles via multi-stage LLM scoring, and delivers tailored pitches to an interactive Telegram command center. Currently in active development — expanding real-time scrapers, anti-rate-limit routing, and automated workflow analytics.",
+    tags: [
+      "Python",
+      "Telegram Bot API",
+      "SQLite",
+      "GitHub Actions",
+      "LLM Pipelines",
+    ],
+    githubUrl: "https://github.com/meeedsahtoute/telegram-job-hunter",
+    badge: {
+      label: "In Active Development",
+      isActive: true,
+    },
+  },
+];
 
 export default function Projects() {
   const { setItemRef, handlePointerMove, handlePointerLeave } =
@@ -34,23 +67,23 @@ export default function Projects() {
       >
         <span className="inline-block mb-4 px-3.5 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-widest border border-cyan-400/25 bg-gradient-to-r from-cyan-500/10 to-purple-500/10">
           <span className="bg-gradient-to-r from-[#22d3ee] to-[#c084fc] bg-clip-text text-transparent">
-            FLAGSHIP PROJECT
+            FEATURED WORK
           </span>
         </span>
 
         <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">
-            Flagship Project
+            Featured Projects
           </span>
         </h2>
 
         <p className="text-zinc-400 max-w-2xl mx-auto text-lg leading-relaxed">
-          My main engineering build — designed for native performance across
-          desktop and TV.
+          Engineering builds focused on native performance, systems
+          architecture, and intelligent automation.
         </p>
       </motion.div>
 
-      {/* Single Centered Spotlight Card */}
+      {/* Stacked Spotlight Layout */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -58,71 +91,91 @@ export default function Projects() {
         transition={{ duration: 0.28, delay: 0.04, ease: [0.16, 1, 0.3, 1] }}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="w-full max-w-3xl mx-auto mb-10 relative z-10"
+        className="w-full max-w-3xl mx-auto space-y-6 mb-10 relative z-10"
       >
-        <div className="kinetic-scroll-item">
-          <div
-            ref={setItemRef(0)}
-            style={{
-              transition: "transform 200ms cubic-bezier(0.23, 1, 0.32, 1)",
-            }}
-            className="group relative rounded-2xl p-[1px] bg-white/[0.06] hover:-translate-y-[2px]"
-          >
-            {/* 1px Specular Reactive Border Highlight */}
+        {FEATURED_PROJECTS.map((project, index) => (
+          <div key={project.title} className="kinetic-scroll-item">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-200"
+              ref={setItemRef(index)}
               style={{
-                opacity: "var(--border-opacity, 0)",
-                background:
-                  "radial-gradient(280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(34, 211, 238, 0.85), rgba(192, 132, 252, 0.55) 45%, transparent 72%)",
+                transition: "transform 200ms cubic-bezier(0.23, 1, 0.32, 1)",
               }}
-            />
+              className="group relative rounded-2xl p-[1px] bg-white/[0.06] hover:-translate-y-[2px]"
+            >
+              {/* 1px Specular Reactive Border Highlight */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-200"
+                style={{
+                  opacity: "var(--border-opacity, 0)",
+                  background:
+                    "radial-gradient(280px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(34, 211, 238, 0.85), rgba(192, 132, 252, 0.55) 45%, transparent 72%)",
+                }}
+              />
 
-            {/* Grounded Dark Glass Card Surface */}
-            <div className="relative z-10 rounded-[15px] bg-[#0b0b11]/90 backdrop-blur-md p-8 shadow-[0_4px_30px_rgba(0,0,0,0.5)] flex flex-col gap-6">
-              <div>
-                <h3 className="text-2xl md:text-3xl font-bold mb-3">
+              {/* Grounded Dark Glass Card Surface */}
+              <div className="relative z-10 rounded-[15px] bg-[#0b0b11]/90 backdrop-blur-md p-8 shadow-[0_4px_30px_rgba(0,0,0,0.5)] flex flex-col gap-6">
+                <div>
+                  <div className="flex items-start justify-between gap-4 flex-wrap mb-3">
+                    <h3 className="text-2xl md:text-3xl font-bold">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white transition-all duration-200 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#22d3ee] group-hover:to-[#c084fc]"
+                      >
+                        {project.title}
+                      </a>
+                    </h3>
+
+                    {project.badge.isActive ? (
+                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-medium tracking-wide border border-emerald-400/25 bg-emerald-500/10 text-emerald-300 shrink-0">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.85)]"
+                        />
+                        {project.badge.label}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-widest border border-cyan-400/25 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 shrink-0">
+                        <span className="bg-gradient-to-r from-[#22d3ee] to-[#c084fc] bg-clip-text text-transparent">
+                          {project.badge.label}
+                        </span>
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-zinc-400 text-base leading-relaxed mb-6">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs font-mono text-zinc-300 bg-white/[0.04] border border-white/10 px-3 py-1 rounded-full"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-5 border-t border-white/10 flex items-center justify-between flex-wrap gap-4">
                   <a
-                    href={FLAGSHIP_PROJECT.githubUrl}
+                    href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-white transition-all duration-200 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#22d3ee] group-hover:to-[#c084fc]"
+                    className="inline-flex items-center gap-2.5 text-sm sm:text-base font-semibold text-cyan-300 hover:text-white transition-colors duration-200"
                   >
-                    {FLAGSHIP_PROJECT.title}
+                    <FiGithub size={18} className="text-[#22d3ee]" />
+                    <span>View Project on GitHub →</span>
                   </a>
-                </h3>
-
-                <p className="text-zinc-400 text-base leading-relaxed mb-6">
-                  {FLAGSHIP_PROJECT.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {FLAGSHIP_PROJECT.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs font-mono text-zinc-300 bg-white/[0.04] border border-white/10 px-3 py-1 rounded-full"
-                    >
-                      {tag}
-                    </span>
-                  ))}
                 </div>
-              </div>
-
-              <div className="pt-5 border-t border-white/10 flex items-center justify-between flex-wrap gap-4">
-                <a
-                  href={FLAGSHIP_PROJECT.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-sm sm:text-base font-semibold text-cyan-300 hover:text-white transition-colors duration-200"
-                >
-                  <FiGithub size={18} className="text-[#22d3ee]" />
-                  <span>View Project on GitHub →</span>
-                </a>
               </div>
             </div>
           </div>
-        </div>
+        ))}
       </motion.div>
 
       {/* Secondary Bottom CTA */}
