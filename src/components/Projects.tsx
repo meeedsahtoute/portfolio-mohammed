@@ -25,7 +25,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     title: "Telegram Job Hunter",
     meta: "Active · 2026",
     description:
-      "Python automation bot with SQLite storage and GitHub Actions scheduling that aggregates direct-contact remote developer listings from Hacker News, Reddit, GitHub Bounties, and open job feeds, filtering out paywalled platforms and delivering matched leads with interactive Telegram commands.",
+      "Built to help job seekers struggling with paywalled job boards and endless manual searching — with a single /start click, the bot scans free remote developer feeds across Hacker News, Reddit, GitHub Bounties, and open APIs, filters out middleman paywalls, and delivers direct-contact opportunities straight to Telegram.",
     tags: [
       "Python",
       "Telegram Bot API",
