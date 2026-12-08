@@ -12,6 +12,7 @@ interface ProjectItem {
   githubUrl: string;
 }
 
+// Featured desktop, TV, and automation engineering projects.
 const FEATURED_PROJECTS: ProjectItem[] = [
   {
     title: "M-Assahtout-TV",
