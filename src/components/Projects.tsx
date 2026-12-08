@@ -6,42 +6,34 @@ import { useSpecularBorderGrid } from "@/hooks/useSpecularBorderGrid";
 
 interface ProjectItem {
   title: string;
+  meta: string;
   description: string;
   tags: string[];
   githubUrl: string;
-  badge: {
-    label: string;
-    isActive?: boolean;
-  };
 }
 
 const FEATURED_PROJECTS: ProjectItem[] = [
   {
     title: "M-Assahtout-TV",
+    meta: "Desktop & TV",
     description:
-      "Cross-platform smart media & IPTV player engineered in Rust (GPUI & libmpv) for Windows/Linux and Kotlin (Media3/ExoPlayer) for Android TV, featuring hardware-accelerated playback, smooth stream management, and automated CI/CD releases.",
+      "Cross-platform media and IPTV player built in Rust (GPUI & libmpv) for Windows and Linux, and Kotlin (Media3/ExoPlayer) for Android TV, featuring hardware-accelerated playback, stream management, and automated release builds.",
     tags: ["Rust", "Kotlin", "Android TV", "libmpv", "Media3 / ExoPlayer"],
     githubUrl: "https://github.com/meeedsahtoute/M-Assahtout-TV",
-    badge: {
-      label: "FLAGSHIP",
-    },
   },
   {
     title: "Telegram Job Hunter",
+    meta: "Active · 2026",
     description:
-      "Autonomous zero-paywall job intelligence engine built in Python with SQLite persistence and GitHub Actions CI/CD. Aggregates live direct-contact opportunities across Hacker News, Reddit, GitHub Bounties, and remote APIs, eliminates middleman paywalls and off-target roles via multi-stage LLM scoring, and delivers tailored pitches to an interactive Telegram command center. Currently in active development — expanding real-time scrapers, anti-rate-limit routing, and automated workflow analytics.",
+      "Python automation bot with SQLite storage and GitHub Actions scheduling that aggregates direct-contact remote developer listings from Hacker News, Reddit, GitHub Bounties, and open job feeds, filtering out paywalled platforms and delivering matched leads with interactive Telegram commands.",
     tags: [
       "Python",
       "Telegram Bot API",
       "SQLite",
       "GitHub Actions",
-      "LLM Pipelines",
+      "REST APIs",
     ],
     githubUrl: "https://github.com/meeedsahtoute/telegram-job-hunter",
-    badge: {
-      label: "In Active Development",
-      isActive: true,
-    },
   },
 ];
 
@@ -65,21 +57,14 @@ export default function Projects() {
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         className="text-center mb-12 relative z-10"
       >
-        <span className="inline-block mb-4 px-3.5 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-widest border border-cyan-400/25 bg-gradient-to-r from-cyan-500/10 to-purple-500/10">
-          <span className="bg-gradient-to-r from-[#22d3ee] to-[#c084fc] bg-clip-text text-transparent">
-            FEATURED WORK
-          </span>
-        </span>
-
         <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">
-            Featured Projects
+            Projects
           </span>
         </h2>
 
         <p className="text-zinc-400 max-w-2xl mx-auto text-lg leading-relaxed">
-          Engineering builds focused on native performance, systems
-          architecture, and intelligent automation.
+          Selected systems and applications built across web, desktop, and TV.
         </p>
       </motion.div>
 
@@ -116,7 +101,7 @@ export default function Projects() {
               {/* Grounded Dark Glass Card Surface */}
               <div className="relative z-10 rounded-[15px] bg-[#0b0b11]/90 backdrop-blur-md p-8 shadow-[0_4px_30px_rgba(0,0,0,0.5)] flex flex-col gap-6">
                 <div>
-                  <div className="flex items-start justify-between gap-4 flex-wrap mb-3">
+                  <div className="flex items-baseline justify-between gap-4 flex-wrap mb-3">
                     <h3 className="text-2xl md:text-3xl font-bold">
                       <a
                         href={project.githubUrl}
@@ -128,21 +113,9 @@ export default function Projects() {
                       </a>
                     </h3>
 
-                    {project.badge.isActive ? (
-                      <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-medium tracking-wide border border-emerald-400/25 bg-emerald-500/10 text-emerald-300 shrink-0">
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.85)]"
-                        />
-                        {project.badge.label}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-widest border border-cyan-400/25 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 shrink-0">
-                        <span className="bg-gradient-to-r from-[#22d3ee] to-[#c084fc] bg-clip-text text-transparent">
-                          {project.badge.label}
-                        </span>
-                      </span>
-                    )}
+                    <span className="text-xs font-mono text-zinc-500 shrink-0">
+                      {project.meta}
+                    </span>
                   </div>
 
                   <p className="text-zinc-400 text-base leading-relaxed mb-6">
