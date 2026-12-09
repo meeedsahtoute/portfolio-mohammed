@@ -9,6 +9,7 @@ interface ProjectItem {
   version?: string;
   meta: string;
   description: string;
+  dedicationAr?: string;
   tags: string[];
   githubUrl: string;
   releaseUrl?: string;
@@ -29,7 +30,8 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     version: "v3.0.0",
     meta: "Active · 2026",
     description:
-      "Built to hunt remote jobs for you so you don't have to exhaust yourself manually searching across LinkedIn and job boards — a zero-API-key intelligence engine and Telegram Mini-CRM featuring direct ATS scraping (Greenhouse, Lever, Ashby), Ghost-Job detection, 1-click tailored PDF CVs, and 5-day follow-up tracking, packaged with Docker and Pytest CI/CD. If it helps you land an opportunity, please keep my parents in your prayers.",
+      "Built to hunt remote jobs for you so you don't have to exhaust yourself manually searching across LinkedIn and job boards — a zero-API-key intelligence engine and Telegram Mini-CRM featuring direct ATS scraping (Greenhouse, Lever, Ashby), Ghost-Job detection, 1-click tailored PDF CVs, and 5-day follow-up tracking, packaged with Docker and Pytest CI/CD. If it helps you land an opportunity,",
+    dedicationAr: "لا تنسوا والديّ من صالح دعائكم.",
     tags: [
       "Python",
       "Asyncio",
@@ -135,6 +137,18 @@ export default function Projects() {
 
                   <p className="text-zinc-400 text-base leading-relaxed mb-6">
                     {project.description}
+                    {project.dedicationAr && (
+                      <>
+                        {" "}
+                        <span
+                          dir="rtl"
+                          lang="ar"
+                          className="text-zinc-200 font-medium"
+                        >
+                          {project.dedicationAr}
+                        </span>
+                      </>
+                    )}
                   </p>
 
                   <div className="flex flex-wrap gap-2">
