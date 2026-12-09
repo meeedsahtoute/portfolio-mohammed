@@ -22,6 +22,7 @@ import {
   SiNextdotjs,
   SiTypescript,
   SiReact,
+  SiTailwindcss,
   SiKotlin,
   SiRust,
 } from "react-icons/si";
@@ -30,7 +31,6 @@ interface Skill {
   name: string;
   icon: IconType;
   color: string;
-  progress?: string;
 }
 
 interface SkillCategory {
@@ -44,24 +44,25 @@ const skillCategories: SkillCategory[] = [
     items: [
       { name: "HTML", icon: SiHtml5, color: "#E34F26" },
       { name: "CSS", icon: SiCss, color: "#1572B6" },
-      { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3", progress: "80%" },
-      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", progress: "85%" },
-      { name: "TypeScript", icon: SiTypescript, color: "#3178C6", progress: "80%" },
-      { name: "React.js", icon: SiReact, color: "#61DAFB", progress: "85%" },
-      { name: "Next.js", icon: SiNextdotjs, color: "#ffffff", progress: "85%" },
+      { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3" },
+      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+      { name: "React.js", icon: SiReact, color: "#61DAFB" },
+      { name: "Next.js", icon: SiNextdotjs, color: "#ffffff" },
+      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
     ],
   },
   {
     title: "Backend, Systems & Data",
     items: [
-      { name: "Laravel", icon: SiLaravel, color: "#FF2D20", progress: "70%" },
-      { name: "Python", icon: SiPython, color: "#3776AB", progress: "80%" },
+      { name: "Laravel", icon: SiLaravel, color: "#FF2D20" },
+      { name: "Python", icon: SiPython, color: "#3776AB" },
       { name: "Asyncio", icon: FiZap, color: "#22d3ee" },
-      { name: "Kotlin", icon: SiKotlin, color: "#7F52FF", progress: "75%" },
-      { name: "Rust", icon: SiRust, color: "#ffffff", progress: "70%" },
+      { name: "Kotlin", icon: SiKotlin, color: "#7F52FF" },
+      { name: "Rust", icon: SiRust, color: "#ffffff" },
       { name: "MySQL", icon: SiMysql, color: "#4479A1" },
       { name: "SQLite", icon: SiSqlite, color: "#38bdf8" },
-      { name: "MongoDB", icon: SiMongodb, color: "#47A248", progress: "65%" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
     ],
   },
   {
@@ -103,7 +104,7 @@ export default function Skills() {
   const rafRef = useRef<number | null>(null);
   const pointerPosRef = useRef({ x: 0, y: 0 });
 
-  const updateBorders = () => {
+  const updateHighlights = () => {
     rafRef.current = null;
     const { x, y } = pointerPosRef.current;
 
@@ -121,7 +122,7 @@ export default function Skills() {
     pointerPosRef.current.x = e.clientX;
     pointerPosRef.current.y = e.clientY;
     if (rafRef.current === null) {
-      rafRef.current = window.requestAnimationFrame(updateBorders);
+      rafRef.current = window.requestAnimationFrame(updateHighlights);
     }
   };
 
@@ -152,8 +153,8 @@ export default function Skills() {
         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
         className="text-center mb-16"
       >
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          <span className="bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent">
             Technologies I Use
           </span>
         </h2>
@@ -181,7 +182,7 @@ export default function Skills() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.1 }}
-              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6"
+              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5"
             >
               {category.items.map((skill) => {
                 const Icon = skill.icon;
@@ -190,54 +191,32 @@ export default function Skills() {
                 return (
                   <div key={skill.name} className="kinetic-scroll-item h-full">
                     <motion.div variants={itemVariants} className="h-full">
-                      {/* 1px Specular Reactive Border Shell */}
                       <div
                         ref={(el) => {
                           cardRefs.current[cardIdx] = el;
                         }}
-                        style={{
-                          transition:
-                            "transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms cubic-bezier(0.23, 1, 0.32, 1)",
-                        }}
-                        className="group relative h-full rounded-2xl p-[1px] bg-white/[0.06] hover:-translate-y-[2px]"
+                        className="group relative h-full min-h-[144px] rounded-2xl border border-white/[0.08] bg-white/[0.02] backdrop-blur-md p-6 flex flex-col items-center justify-center gap-3.5 hover:border-white/20 hover:bg-white/[0.04] hover:-translate-y-[2px] transition-all duration-200 overflow-hidden"
                       >
-                        {/* Razor-thin 1px cyan-to-purple radial border highlight */}
+                        {/* Subtle radial pointer sheen */}
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-200"
+                          className="pointer-events-none absolute inset-0 transition-opacity duration-200"
                           style={{
                             opacity: "var(--border-opacity, 0)",
                             background:
-                              "radial-gradient(220px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(34, 211, 238, 0.78), rgba(192, 132, 252, 0.5) 42%, transparent 72%)",
+                              "radial-gradient(180px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(255, 255, 255, 0.06), transparent 72%)",
                           }}
                         />
 
-                        {/* Grounded dark glass card surface */}
-                        <div className="relative z-10 h-full rounded-[15px] bg-[#0b0b11]/90 backdrop-blur-md p-6 flex flex-col items-center justify-center gap-3 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-                          <Icon
-                            size={48}
-                            style={{ color: skill.color }}
-                            className="transition-[filter,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:brightness-110 group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.18)]"
-                          />
+                        <Icon
+                          size={42}
+                          style={{ color: skill.color }}
+                          className="relative z-10 transition-[filter,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:brightness-110 group-hover:scale-105"
+                        />
 
-                          <span className="text-zinc-300 font-medium text-center group-hover:text-white transition-colors duration-200">
-                            {skill.name}
-                          </span>
-
-                          {skill.progress && (
-                            <div className="w-full mt-2">
-                              <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                                <motion.div
-                                  initial={{ width: 0 }}
-                                  whileInView={{ width: skill.progress }}
-                                  viewport={{ once: true }}
-                                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                                  className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
-                                />
-                              </div>
-                            </div>
-                          )}
-                        </div>
+                        <span className="relative z-10 text-sm text-zinc-300 font-medium text-center group-hover:text-white transition-colors duration-200">
+                          {skill.name}
+                        </span>
                       </div>
                     </motion.div>
                   </div>
