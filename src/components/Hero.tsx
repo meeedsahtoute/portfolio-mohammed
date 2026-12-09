@@ -89,34 +89,33 @@ words={[
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-          className="mt-12 flex flex-col sm:flex-row flex-wrap justify-center gap-4 sm:gap-6"
+          className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto"
         >
-          <div ref={workBtnRef} className="inline-flex">
+          <div ref={workBtnRef} className="inline-flex w-full sm:w-auto justify-center">
             <a
               href="#projects"
-              className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] bg-transparent border-2 border-neon-blue rounded-full overflow-hidden hover:shadow-[0_0_20px_rgba(0,243,255,0.5)] active:scale-[0.97]"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg h-11 px-6 text-sm font-medium tracking-tight bg-white text-[#05050a] hover:bg-zinc-200 transition-all duration-200 shadow-[0_0_20px_rgba(255,255,255,0.12)] hover:shadow-[0_0_25px_rgba(255,255,255,0.22)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
             >
-              <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
-              <span className="relative flex items-center gap-2">
-                View Work
-                <FiArrowDown className="transition-transform group-hover:translate-y-1" />
-              </span>
+              <span>View Work</span>
+              <FiArrowDown
+                aria-hidden="true"
+                className="w-4 h-4 group-hover:translate-y-0.5 transition-transform duration-200"
+              />
             </a>
           </div>
           
-          <div ref={contactBtnRef} className="inline-flex">
+          <div ref={contactBtnRef} className="inline-flex w-full sm:w-auto justify-center">
             <a
               href="#contact"
-              className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] bg-gradient-to-r from-[#9d00ff] to-[#ff00ea] rounded-full overflow-hidden hover:shadow-[0_0_30px_rgba(157,0,255,0.6)] active:scale-[0.97]"
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg h-11 px-6 text-sm font-medium tracking-tight bg-white/[0.04] text-zinc-100 border border-white/15 backdrop-blur-md hover:bg-white/[0.08] hover:border-white/30 transition-all duration-200 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             >
-              <span className="relative flex items-center gap-2">
-                Contact Me
-                <FiMail className="transition-transform group-hover:scale-110" />
-              </span>
+              <FiMail
+                aria-hidden="true"
+                className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors duration-200"
+              />
+              <span>Contact Me</span>
             </a>
           </div>
-
-
         </motion.div>
       </div>
       
