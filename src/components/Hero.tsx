@@ -14,15 +14,30 @@ export default function Hero() {
     <section id="hero" className="relative min-h-screen flex flex-col items-center justify-center w-full px-6 pt-20 overflow-hidden">
       <div className="flex flex-col items-center justify-center z-10 w-full max-w-5xl">
         
-        {/* Profile Image with Neon Glow */}
+        {/* Profile Image with Slow-Rotating Conic Neon Halo */}
         <motion.div 
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="relative mb-8"
         >
-          <div className="absolute inset-0 rounded-full neon-border"></div>
-          <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-[#050505] bg-[#0a0a0a] z-10 shadow-[0_0_40px_rgba(157,0,255,0.4)]">
+          {/* Soft blurred rotating conic halo behind avatar */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-2 rounded-full blur-xl opacity-65 motion-safe:animate-[spin_12s_linear_infinite]"
+            style={{
+              background: "conic-gradient(from 0deg, #00f5ff, #d946ef, #00f5ff)",
+            }}
+          />
+          {/* Crisp 2px rotating conic rim */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-[2px] rounded-full opacity-90 motion-safe:animate-[spin_12s_linear_infinite]"
+            style={{
+              background: "conic-gradient(from 0deg, #00f5ff, #d946ef, #00f5ff)",
+            }}
+          />
+          <div className="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden border-[3px] border-[#05050a] bg-[#0a0a0f] z-10 shadow-[0_0_32px_rgba(217,70,239,0.28)]">
             <Image
               src="/profile.jpg"
               alt="Mohammed Assahtout"

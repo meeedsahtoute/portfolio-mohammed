@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
-import ParticleBackground from "@/components/ParticleBackground";
+import CyberGravityBackground from "@/components/CyberGravityBackground";
 import DarkSilkFluid from "@/components/DarkSilkFluid";
 import KineticScrollProvider from "@/components/KineticScrollProvider";
 
@@ -29,9 +29,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className={`${spaceGrotesk.variable} ${inter.variable} antialiased bg-[#050505] text-white min-h-screen selection:bg-purple-500/30 selection:text-white`}>
+      <body className={`${spaceGrotesk.variable} ${inter.variable} antialiased bg-[#05050a] text-white min-h-screen selection:bg-purple-500/30 selection:text-white`}>
         <KineticScrollProvider>
-          <ParticleBackground />
+          <CyberGravityBackground />
           <DarkSilkFluid />
           <main className="relative z-10 w-full flex flex-col items-center">
             {children}
