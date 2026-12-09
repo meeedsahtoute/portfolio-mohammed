@@ -18,8 +18,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Mohammed Assahtout | Full Stack Developer",
-  description: "Futuristic Developer Portfolio of Mohammed Assahtoute - Full Stack Web Developer based in Nador, Morocco.",
+  title: "Mohammed Assahtout | Full-Stack Web Developer & Digital Solutions",
+  description:
+    "Portfolio of Mohammed Assahtout — Full-Stack Web Developer engineering custom web applications, scalable platforms, and high-converting business websites for agencies and companies worldwide.",
 };
 
 export default function RootLayout({

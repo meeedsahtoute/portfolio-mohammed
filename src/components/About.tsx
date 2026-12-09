@@ -22,7 +22,7 @@ export default function About() {
             </h2>
 
             <p className="text-zinc-400 text-lg leading-relaxed mb-8">
-              I am a passionate <span className="text-cyan-400 font-medium">Full Stack &amp; Cross-Platform Developer</span> specializing in modern web applications and high-performance native software. I thrive at the intersection of clean architecture, responsive UI, and hardware-accelerated engineering.
+              I am a <span className="text-cyan-400 font-medium">Full-Stack Web Developer</span> focused on engineering scalable web applications, custom business platforms, and high-converting digital experiences for companies and agencies. I combine clean backend architecture with fast, responsive frontends built for real-world reliability.
             </p>
 
             <div className="h-px bg-white/10 w-full mb-8" />
@@ -46,8 +46,8 @@ export default function About() {
                   <HiOutlineCode />
                 </div>
                 <div>
-                  <span className="text-xs text-zinc-500 block uppercase tracking-wider font-semibold">Experience</span>
-                  <span className="text-zinc-200 font-medium">Full Stack &amp; Native Apps</span>
+                  <span className="text-xs text-zinc-500 block uppercase tracking-wider font-semibold">Focus</span>
+                  <span className="text-zinc-200 font-medium">Full-Stack Web Solutions</span>
                 </div>
               </div>
             </div>

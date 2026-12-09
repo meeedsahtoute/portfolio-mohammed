@@ -10,6 +10,7 @@ import {
   SiJavascript,
   SiBootstrap,
   SiLaravel,
+  SiPhp,
   SiMysql,
   SiSqlite,
   SiMongodb,
@@ -56,6 +57,7 @@ const skillCategories: SkillCategory[] = [
     title: "Backend, Systems & Data",
     items: [
       { name: "Laravel", icon: SiLaravel, color: "#FF2D20" },
+      { name: "PHP", icon: SiPhp, color: "#777BB4" },
       { name: "Python", icon: SiPython, color: "#3776AB" },
       { name: "Asyncio", icon: FiZap, color: "#22d3ee" },
       { name: "Kotlin", icon: SiKotlin, color: "#7F52FF" },

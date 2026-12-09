@@ -55,32 +55,33 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="text-center space-y-4"
         >
-          <h2 className="text-xl md:text-2xl font-medium text-zinc-300">
-            Hello World, I'm
+          <h2 className="text-lg sm:text-xl md:text-2xl font-medium text-zinc-300">
+            Hello World, I&apos;m
           </h2>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-2 pb-2">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white mb-2 pb-2">
             <span className="text-gradient drop-shadow-[0_0_15px_rgba(0,243,255,0.5)]">
               Mohammed Assahtout
             </span>
           </h1>
           
-          <div className="text-2xl md:text-4xl font-semibold h-12 text-zinc-100">
-            <span className="mr-2">&gt;</span>
-            <Typewriter
-words={[
-'Full Stack Web Developer',
-'Laravel Web Developer',
-
-'JavaScript Web Developer',
-'MySQL Database Builder',
-]}
-              loop={true}
-              cursor
-              cursorStyle='_'
-              typeSpeed={70}
-              deleteSpeed={50}
-              delaySpeed={2000}
-            />
+          <div className="min-h-[3.75rem] sm:min-h-[3.25rem] md:min-h-[3rem] px-2 flex items-center justify-center text-lg sm:text-2xl md:text-4xl font-semibold text-zinc-100 leading-snug max-w-full">
+            <span className="inline-flex flex-wrap items-center justify-center text-center">
+              <span className="mr-2 text-cyan-400 shrink-0">&gt;</span>
+              <Typewriter
+                words={[
+                  "Full-Stack Web Developer",
+                  "Custom Web Applications & Platforms",
+                  "High-Converting Business Websites",
+                  "Modern Digital Solutions & Architecture",
+                ]}
+                loop={true}
+                cursor
+                cursorStyle="_"
+                typeSpeed={70}
+                deleteSpeed={50}
+                delaySpeed={2000}
+              />
+            </span>
           </div>
         </motion.div>
 
