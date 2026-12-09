@@ -29,7 +29,7 @@ const FEATURED_PROJECTS: ProjectItem[] = [
     version: "v3.0.0",
     meta: "Active · 2026",
     description:
-      "Zero-API-key remote job intelligence engine and Telegram Mini-CRM featuring direct ATS scraping (Greenhouse, Lever, Ashby), Ghost-Job risk detection and fuzzy deduplication, 1-click tailored 1-page PDF CVs, and 5-day follow-up scheduling — packaged with Docker and automated Pytest CI/CD.",
+      "Built to hunt remote jobs for you so you don't have to exhaust yourself manually searching across LinkedIn and job boards — a zero-API-key intelligence engine and Telegram Mini-CRM featuring direct ATS scraping (Greenhouse, Lever, Ashby), Ghost-Job detection, 1-click tailored PDF CVs, and 5-day follow-up tracking, packaged with Docker and Pytest CI/CD. If it helps you land an opportunity, please keep my parents in your prayers.",
     tags: [
       "Python",
       "Asyncio",
