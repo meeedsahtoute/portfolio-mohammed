@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, Variants } from "framer-motion";
 import type { IconType } from "react-icons";
+import { FiZap } from "react-icons/fi";
 import {
   SiHtml5,
   SiCss,
@@ -10,9 +11,13 @@ import {
   SiBootstrap,
   SiLaravel,
   SiMysql,
+  SiSqlite,
   SiMongodb,
   SiGit,
   SiGithub,
+  SiGithubactions,
+  SiDocker,
+  SiPytest,
   SiPython,
   SiNextdotjs,
   SiTypescript,
@@ -28,22 +33,47 @@ interface Skill {
   progress?: string;
 }
 
-const skills: Skill[] = [
-  { name: "HTML", icon: SiHtml5, color: "#E34F26" },
-  { name: "CSS", icon: SiCss, color: "#1572B6" },
-  { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3", progress: "80%" },
-  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", progress: "85%" },
-  { name: "TypeScript", icon: SiTypescript, color: "#3178C6", progress: "80%" },
-  { name: "React.js", icon: SiReact, color: "#61DAFB", progress: "85%" },
-  { name: "Next.js", icon: SiNextdotjs, color: "#ffffff", progress: "85%" },
-  { name: "Laravel", icon: SiLaravel, color: "#FF2D20", progress: "70%" },
-  { name: "Kotlin", icon: SiKotlin, color: "#7F52FF", progress: "75%" },
-  { name: "Rust", icon: SiRust, color: "#ffffff", progress: "70%" },
-  { name: "MySQL", icon: SiMysql, color: "#4479A1" },
-  { name: "MongoDB", icon: SiMongodb, color: "#47A248", progress: "65%" },
-  { name: "Git", icon: SiGit, color: "#F05032" },
-  { name: "GitHub", icon: SiGithub, color: "#ffffff" },
-  { name: "Python", icon: SiPython, color: "#3776AB", progress: "80%" },
+interface SkillCategory {
+  title: string;
+  items: Skill[];
+}
+
+const skillCategories: SkillCategory[] = [
+  {
+    title: "Frontend & UI",
+    items: [
+      { name: "HTML", icon: SiHtml5, color: "#E34F26" },
+      { name: "CSS", icon: SiCss, color: "#1572B6" },
+      { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3", progress: "80%" },
+      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", progress: "85%" },
+      { name: "TypeScript", icon: SiTypescript, color: "#3178C6", progress: "80%" },
+      { name: "React.js", icon: SiReact, color: "#61DAFB", progress: "85%" },
+      { name: "Next.js", icon: SiNextdotjs, color: "#ffffff", progress: "85%" },
+    ],
+  },
+  {
+    title: "Backend, Systems & Data",
+    items: [
+      { name: "Laravel", icon: SiLaravel, color: "#FF2D20", progress: "70%" },
+      { name: "Python", icon: SiPython, color: "#3776AB", progress: "80%" },
+      { name: "Asyncio", icon: FiZap, color: "#22d3ee" },
+      { name: "Kotlin", icon: SiKotlin, color: "#7F52FF", progress: "75%" },
+      { name: "Rust", icon: SiRust, color: "#ffffff", progress: "70%" },
+      { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+      { name: "SQLite", icon: SiSqlite, color: "#38bdf8" },
+      { name: "MongoDB", icon: SiMongodb, color: "#47A248", progress: "65%" },
+    ],
+  },
+  {
+    title: "DevOps & Testing",
+    items: [
+      { name: "Git", icon: SiGit, color: "#F05032" },
+      { name: "GitHub", icon: SiGithub, color: "#ffffff" },
+      { name: "Docker", icon: SiDocker, color: "#2496ED" },
+      { name: "GitHub Actions", icon: SiGithubactions, color: "#2088FF" },
+      { name: "Pytest", icon: SiPytest, color: "#0A9EDC" },
+    ],
+  },
 ];
 
 const containerVariants: Variants = {
@@ -51,7 +81,7 @@ const containerVariants: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.035,
+      staggerChildren: 0.03,
     },
   },
 };
@@ -107,6 +137,8 @@ export default function Skills() {
     }
   };
 
+  let runningIndex = 0;
+
   return (
     <section
       id="skills"
@@ -132,76 +164,89 @@ export default function Skills() {
         </p>
       </motion.div>
 
-      {/* SKILLS GRID */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
+      {/* CATEGORIZED SKILLS GRID */}
+      <div
         onPointerMove={handleGridPointerMove}
         onPointerLeave={handleGridPointerLeave}
-        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6"
+        className="space-y-12"
       >
-        {skills.map((skill, idx) => {
-          const Icon = skill.icon;
+        {skillCategories.map((category) => (
+          <div key={category.title}>
+            <h3 className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4">
+              {category.title}
+            </h3>
 
-          return (
-            <div key={skill.name} className="kinetic-scroll-item h-full">
-              <motion.div variants={itemVariants} className="h-full">
-                {/* 1px Specular Reactive Border Shell */}
-                <div
-                  ref={(el) => {
-                    cardRefs.current[idx] = el;
-                  }}
-                  style={{
-                    transition:
-                      "transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms cubic-bezier(0.23, 1, 0.32, 1)",
-                  }}
-                  className="group relative h-full rounded-2xl p-[1px] bg-white/[0.06] hover:-translate-y-[2px]"
-                >
-                  {/* Razor-thin 1px cyan-to-purple radial border highlight */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-200"
-                    style={{
-                      opacity: "var(--border-opacity, 0)",
-                      background:
-                        "radial-gradient(220px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(34, 211, 238, 0.78), rgba(192, 132, 252, 0.5) 42%, transparent 72%)",
-                    }}
-                  />
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.1 }}
+              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6"
+            >
+              {category.items.map((skill) => {
+                const Icon = skill.icon;
+                const cardIdx = runningIndex++;
 
-                  {/* Grounded dark glass card surface */}
-                  <div className="relative z-10 h-full rounded-[15px] bg-[#0b0b11]/90 backdrop-blur-md p-6 flex flex-col items-center justify-center gap-3 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
-                    <Icon
-                      size={48}
-                      style={{ color: skill.color }}
-                      className="transition-[filter,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:brightness-110 group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.18)]"
-                    />
+                return (
+                  <div key={skill.name} className="kinetic-scroll-item h-full">
+                    <motion.div variants={itemVariants} className="h-full">
+                      {/* 1px Specular Reactive Border Shell */}
+                      <div
+                        ref={(el) => {
+                          cardRefs.current[cardIdx] = el;
+                        }}
+                        style={{
+                          transition:
+                            "transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms cubic-bezier(0.23, 1, 0.32, 1)",
+                        }}
+                        className="group relative h-full rounded-2xl p-[1px] bg-white/[0.06] hover:-translate-y-[2px]"
+                      >
+                        {/* Razor-thin 1px cyan-to-purple radial border highlight */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-200"
+                          style={{
+                            opacity: "var(--border-opacity, 0)",
+                            background:
+                              "radial-gradient(220px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(34, 211, 238, 0.78), rgba(192, 132, 252, 0.5) 42%, transparent 72%)",
+                          }}
+                        />
 
-                    <span className="text-zinc-300 font-medium group-hover:text-white transition-colors duration-200">
-                      {skill.name}
-                    </span>
-
-                    {skill.progress && (
-                      <div className="w-full mt-2">
-                        <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: skill.progress }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-                            className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
+                        {/* Grounded dark glass card surface */}
+                        <div className="relative z-10 h-full rounded-[15px] bg-[#0b0b11]/90 backdrop-blur-md p-6 flex flex-col items-center justify-center gap-3 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+                          <Icon
+                            size={48}
+                            style={{ color: skill.color }}
+                            className="transition-[filter,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:brightness-110 group-hover:drop-shadow-[0_0_12px_rgba(255,255,255,0.18)]"
                           />
+
+                          <span className="text-zinc-300 font-medium text-center group-hover:text-white transition-colors duration-200">
+                            {skill.name}
+                          </span>
+
+                          {skill.progress && (
+                            <div className="w-full mt-2">
+                              <div className="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                                <motion.div
+                                  initial={{ width: 0 }}
+                                  whileInView={{ width: skill.progress }}
+                                  viewport={{ once: true }}
+                                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                                  className="h-full bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full"
+                                />
+                              </div>
+                            </div>
+                          )}
                         </div>
                       </div>
-                    )}
+                    </motion.div>
                   </div>
-                </div>
-              </motion.div>
-            </div>
-          );
-        })}
-      </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

@@ -1,15 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FiGithub } from "react-icons/fi";
+import { FiGithub, FiTag } from "react-icons/fi";
 import { useSpecularBorderGrid } from "@/hooks/useSpecularBorderGrid";
 
 interface ProjectItem {
   title: string;
+  version?: string;
   meta: string;
   description: string;
   tags: string[];
   githubUrl: string;
+  releaseUrl?: string;
 }
 
 // Featured desktop, TV, and automation engineering projects.
@@ -24,17 +26,21 @@ const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     title: "Telegram Job Hunter",
+    version: "v3.0.0",
     meta: "Active · 2026",
     description:
-      "Built to help job seekers struggling with paywalled job boards and endless manual searching — with a single /start click, the bot scans free remote developer feeds across Hacker News, Reddit, GitHub Bounties, and open APIs, filters out middleman paywalls, and delivers direct-contact opportunities straight to Telegram.",
+      "Zero-API-key remote job intelligence engine and Telegram Mini-CRM featuring direct ATS scraping (Greenhouse, Lever, Ashby), Ghost-Job risk detection and fuzzy deduplication, 1-click tailored 1-page PDF CVs, and 5-day follow-up scheduling — packaged with Docker and automated Pytest CI/CD.",
     tags: [
       "Python",
-      "Telegram Bot API",
-      "SQLite",
+      "Asyncio",
+      "Docker",
       "GitHub Actions",
-      "REST APIs",
+      "SQLite",
+      "Pytest",
     ],
     githubUrl: "https://github.com/meeedsahtoute/telegram-job-hunter",
+    releaseUrl:
+      "https://github.com/meeedsahtoute/telegram-job-hunter/releases/tag/v3.0.0",
   },
 ];
 
@@ -103,16 +109,24 @@ export default function Projects() {
               <div className="relative z-10 rounded-[15px] bg-[#0b0b11]/90 backdrop-blur-md p-8 shadow-[0_4px_30px_rgba(0,0,0,0.5)] flex flex-col gap-6">
                 <div>
                   <div className="flex items-baseline justify-between gap-4 flex-wrap mb-3">
-                    <h3 className="text-2xl md:text-3xl font-bold">
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-white transition-all duration-200 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#22d3ee] group-hover:to-[#c084fc]"
-                      >
-                        {project.title}
-                      </a>
-                    </h3>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <h3 className="text-2xl md:text-3xl font-bold">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-white transition-all duration-200 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#22d3ee] group-hover:to-[#c084fc]"
+                        >
+                          {project.title}
+                        </a>
+                      </h3>
+
+                      {project.version && (
+                        <span className="border border-white/15 bg-white/[0.04] text-zinc-300 text-xs font-mono px-2.5 py-0.5 rounded-md">
+                          {project.version}
+                        </span>
+                      )}
+                    </div>
 
                     <span className="text-xs font-mono text-zinc-500 shrink-0">
                       {project.meta}
@@ -145,6 +159,18 @@ export default function Projects() {
                     <FiGithub size={18} className="text-[#22d3ee]" />
                     <span>View Project on GitHub →</span>
                   </a>
+
+                  {project.releaseUrl && (
+                    <a
+                      href={project.releaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-white border border-white/10 bg-white/[0.03] hover:border-white/25 px-3 py-1.5 rounded-md transition-colors duration-200"
+                    >
+                      <FiTag size={13} aria-hidden="true" />
+                      <span>Release {project.version}</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
